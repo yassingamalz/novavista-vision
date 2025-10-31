@@ -1,6 +1,3 @@
 [submodule "external/sn-gamestate"]
 	path = external/sn-gamestate
 	url = https://github.com/SoccerNet/sn-gamestate.git
-[submodule "external/tracklab"]
-	path = external/tracklab
-	url = https://github.com/TrackingLaboratory/tracklab.git

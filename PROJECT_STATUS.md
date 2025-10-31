@@ -1,7 +1,7 @@
 # NovaVista Vision - Current Project Status
 
-**Last Updated:** Initial Setup
-**Current Phase:** Phase 1 - Setup & Integration
+**Last Updated:** Phase 1 - Setup & Integration  
+**Current Phase:** Phase 1 - Ready to test baseline
 
 ---
 
@@ -10,15 +10,13 @@
 ### Phase 1: Setup & Integration
 
 - [x] Git repository initialized
-- [x] Directory structure created
+- [x] Directory structure created  
 - [x] Documentation files in place
 - [x] Dependencies defined (requirements.txt)
 - [x] Package structure with __init__.py files
-- [x] Detection module stubs created
-- [ ] Clone sn-gamestate repository
-- [ ] Clone TrackLab dependency
+- [x] sn-gamestate cloned to external/ (includes TrackLab as dependency)
 - [ ] Setup Python environment
-- [ ] Install sn-gamestate + TrackLab
+- [ ] Install sn-gamestate (will auto-install TrackLab)
 - [ ] **Run baseline test on sample video**
 - [ ] Document existing modules and dependencies
 
@@ -26,45 +24,59 @@
 
 ## 🎯 Next Immediate Steps
 
-1. **Test sn-gamestate baseline** (PRIORITY)
+1. **Setup environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
+   ```
+
+2. **Install sn-gamestate** 
+   ```bash
+   cd external/sn-gamestate
+   pip install -e .
+   ```
+
+3. **Test baseline** (PRIORITY)
    - Run their example on a video
    - Verify detection works
    - Verify tracking works
    - Document what modules they use
-
-2. **Document dependencies**
-   - What modules does sn-gamestate use?
-   - What can we extract?
-   - What should we remove?
-
-3. **Then proceed to Phase 2: Module Extraction**
 
 ---
 
 ## 📝 Git Commits Made
 
 1. `da66c0a` - chore: initialize project structure with documentation and dependencies
-2. `e0f289c` - feat(detection): add player and ball detector modules (WIP - testing baseline first)
+2. `e0f289c` - ❌ WRONG MESSAGE (says "detection modules" but actually added external repos)
+3. `a605901` - docs: add project status tracker
+
+**Fix commit #2:**
+```bash
+git reset --soft da66c0a
+git add .gitmodules external/
+git commit -m "chore: add sn-gamestate as external dependency (includes tracklab)"
+git cherry-pick a605901
+```
 
 ---
 
 ## ⚠️ Important Notes
 
-- **DO NOT continue module creation yet**
-- **MUST test sn-gamestate baseline first**
-- This ensures we understand what we're extracting
-- Prevents reimplementing things that already work
+- TrackLab is a dependency of sn-gamestate - no separate clone needed
+- Phase 2 (module extraction) starts AFTER baseline test works
+- Detection/tracking modules not created yet - waiting for baseline test
 
 ---
 
 ## 🔄 Workflow Phases Overview
 
 **Phase 1: Setup & Integration** ← YOU ARE HERE
-- Clone repos
-- Test baseline
-- Document modules
+- ✓ Clone sn-gamestate  
+- ⏳ Install dependencies
+- ⏳ Test baseline
+- ⏳ Document modules
 
-**Phase 2: Module Extraction**
+**Phase 2: Module Extraction**  
 - Extract detection
 - Extract tracking
 - Extract classification
