@@ -1,0 +1,93 @@
+# NovaVista Vision - Claude Project Description
+
+**Project Name:** NovaVista Vision
+
+**Project Type:** Computer Vision - Football Analytics
+
+**Brief Description:**
+Modular player and ball detection, tracking, and team classification system for Egyptian Premier League football videos. Built on SoccerNet's proven framework, extracting only vision components while integrating with NovaVista Atlas for camera calibration.
+
+**Current Phase:** Phase 1 - Setup & Integration
+
+**Key Technologies:**
+- YOLOv8 (Player/Ball Detection)
+- StrongSORT (Player Tracking)
+- K-means (Team Classification)
+- MMOCR (Jersey Numbers)
+- TrackLab Framework (Pipeline)
+- NovaVista Atlas (Calibration Input)
+
+**Primary Goals:**
+1. Extract detection/tracking modules from sn-gamestate
+2. Remove unnecessary field calibration components
+3. Integrate with NovaVista Atlas calibration outputs
+4. Build clean, modular, production-ready pipeline
+5. Achieve >75% MOTA tracking accuracy
+
+**Development Approach:**
+- Lean on proven sn-gamestate solutions
+- Extract only needed modules (detection, tracking, classification)
+- Replace components incrementally (e.g., YOLOv8 → YOLOv11)
+- Maintain LEGO-like modularity for easy upgrades
+- Clean code with modern Python standards
+
+**Code Standards:**
+- Type hints everywhere
+- Google-style docstrings
+- Conventional Commits (feat/fix/docs/refactor/test)
+- No commented code or debug prints
+- Unit tests for all modules
+- Configuration-driven architecture
+
+**File Structure:**
+```
+novavista-vision/
+├── configs/           # YAML configurations
+├── novavista_vision/  # Main package
+│   ├── detection/     # Player/ball detectors
+│   ├── tracking/      # Tracking algorithms
+│   ├── classification/# Team/jersey classification
+│   ├── integration/   # Atlas integration
+│   └── core/          # Pipeline orchestration
+├── scripts/           # Processing scripts
+└── tests/             # Unit & integration tests
+```
+
+**Integration Points:**
+- Input: Video frames + Atlas calibration JSON
+- Output: Tracked players/ball with field coordinates
+- Format: JSON with bbox, track_id, team, position_field
+
+**Performance Targets:**
+- Detection: >85% AP
+- Tracking: >75% MOTA
+- Speed: 15-25 FPS on RTX 3060
+- Team Classification: >90% accuracy
+
+**Documentation:**
+- Full specification: NOVAVISTA_VISION_SPECIFICATION.md
+- Development guide: CLAUDE_PROJECT_INSTRUCTIONS.md
+- API docs in code docstrings
+
+**Git Workflow:**
+- Atomic commits with conventional format
+- Clear scopes (detection/tracking/integration)
+- Test before commit
+- Document as you go
+
+**Critical Rules:**
+1. Always check NOVAVISTA_VISION_SPECIFICATION.md before starting
+2. Follow CLAUDE_PROJECT_INSTRUCTIONS.md coding standards
+3. Lean on sn-gamestate - don't reinvent working solutions
+4. Integrate with Atlas calibration - don't build new calibration
+5. Modular design - every component should be swappable
+6. Clean code - no shortcuts, no technical debt
+
+**Next Steps (Phase 1):**
+1. Clone and setup sn-gamestate + TrackLab
+2. Run baseline on sample video
+3. Document module dependencies
+4. Begin module extraction (Phase 2)
+
+**Contact Context:**
+Building for Egyptian Premier League video analysis. Part of larger NovaVista platform (Atlas for calibration, Vision for tracking, Insight for events, Core for data). Vision is the second module after completing Atlas.
